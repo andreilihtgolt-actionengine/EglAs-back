@@ -27,10 +27,7 @@ export class AuthService {
 
   async register(dto: RegisterDto): Promise<AuthResponse> {
     const userCount = await this.usersService.count();
-    const role =
-      userCount === 0
-        ? Role.SUPER_ADMIN
-        : (dto.role ?? Role.USER);
+    const role = userCount === 0 ? Role.SUPER_ADMIN : (dto.role ?? Role.USER);
 
     const user = await this.usersService.create({
       email: dto.email,
